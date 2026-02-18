@@ -1,14 +1,20 @@
-import express from "express";
-import { createCategory, getCategories, getCategoryBySlug } from "./category.controller.js";
-import { protect, adminOnly } from "../../middlewares/auth.js";
+ import express from "express";
+import {
+  createCategory,
+  getCategories,
+  getCategoryBySlug,
+  updateCategory,
+  deleteCategory,
+} from "./category.controller.js";
 
 const router = express.Router();
 
-// Public
+// --------------------
+// Public CRUD routes
 router.get("/", getCategories);
 router.get("/:slug", getCategoryBySlug);
-
-// Admin
-router.post("/", protect, adminOnly, createCategory);
+router.post("/", createCategory);
+router.put("/:id", updateCategory);
+router.delete("/:id", deleteCategory);
 
 export default router;

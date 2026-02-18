@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+ import mongoose from "mongoose";
 
 const categorySchema = new mongoose.Schema(
   {
@@ -25,6 +25,7 @@ const categorySchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+// Auto-generate slug if not provided
 categorySchema.pre("save", function (next) {
   if (!this.slug) {
     this.slug = this.name.toLowerCase().replace(/ /g, "-").replace(/[^\w-]+/g, "");
