@@ -1,30 +1,35 @@
-import express from 'express';
+ import express from 'express';
 import {
   createOrder,
   getOrders,
   getOrderById,
   updateOrderStatus,
   deleteOrder,
+  getOrderByKey,
 } from './order.controller.js';
-import {protect, adminOnly } from '../../middlewares/auth.js';
 
 const router = express.Router();
 
-// ---------------- PUBLIC ----------------
-// Create order (logged-in users)
-router.post('/', protect, createOrder);
+/* ================= USER ROUTES ================= */
 
-// ---------------- ADMIN ----------------
-// Get all orders
-router.get('/',protect,adminOnly, getOrders);
+// USER → Place Order (public)
+router.post('/', createOrder);
 
-// Get single order
-router.get('/:id',protect,adminOnly, getOrderById);
+// USER → Track own order by orderKey (public)
+router.get('/track/:orderKey', getOrderByKey);
 
-// Update order status
-router.put('/:id',protect,adminOnly, updateOrderStatus);
+/* ================= ADMIN ROUTES ================= */
 
-// Delete order
-router.delete('/:id',protect, adminOnly, deleteOrder);
+// ADMIN → Get all orders (use query param ?admin=true)
+router.get('/', getOrders);
+
+// ADMIN → Get single order by ID
+router.get('/:id', getOrderById);
+
+// ADMIN → Update order (status/payment)
+router.put('/:id', updateOrderStatus);
+
+// ADMIN → Delete order
+router.delete('/:id', deleteOrder);
 
 export default router;

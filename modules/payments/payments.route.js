@@ -1,14 +1,9 @@
-// backend/modules/payments/payments.route.js
-
-import express from "express";
-import { codPayment, stripePayment } from "./payments.controller.js";
+ import express from 'express';
+import { codPayment, stripePayment } from './payments.controller.js';
 
 const router = express.Router();
 
-// COD
-router.post("/cod", codPayment);
-
-// Stripe placeholder
-router.post("/stripe", stripePayment);
+router.post('/cod', codPayment);
+router.post('/stripe', stripePayment);
 
 export default router;

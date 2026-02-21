@@ -1,34 +1,36 @@
  // backend/modules/payments/payments.controller.js
+import stripe from "../../config/stripe.js";
 
-// ✅ COD Payment
+// COD Payment
 export const codPayment = async (req, res) => {
   try {
     const { orderId } = req.body;
+    if (!orderId)
+      return res.status(400).json({ message: 'Order ID is required' });
 
-    if (!orderId) {
-      return res.status(400).json({ message: "Order ID is required" });
-    }
-
-    // TODO: update order in DB
-    // Example: await Order.findByIdAndUpdate(orderId, { paymentMethod: "COD", paymentStatus: "Pending" });
-
-    return res.status(200).json({
-      success: true,
-      message: "Order placed with Cash on Delivery",
-      orderId,
-    });
+    res.json({ message: 'COD confirmed', orderId });
   } catch (error) {
-    return res.status(500).json({
-      success: false,
-      message: error.message || "COD Payment Failed",
-    });
+    res.status(500).json({ message: error.message });
   }
 };
 
-// ⚠️ Stripe placeholder
+// Stripe Payment Intent
 export const stripePayment = async (req, res) => {
-  return res.status(200).json({
-    success: false,
-    message: "Stripe payment not implemented yet. You can integrate it later.",
-  });
+  try {
+    const { amount } = req.body;
+    const numericAmount = Number(amount);
+    if (!numericAmount || numericAmount <= 0)
+      return res.status(400).json({ message: 'Valid amount required' });
+
+    const paymentIntent = await stripe.paymentIntents.create({
+      amount: Math.round(numericAmount * 100), // ₹ → paise
+      currency: 'inr',
+      automatic_payment_methods: { enabled: true },
+    });
+
+    // ⚡ Return clientSecret directly for frontend
+    res.json({ clientSecret: paymentIntent.client_secret });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 };

@@ -24,16 +24,8 @@ const app = express();
 // Security headers
 app.use(helmet());
 
-// CORS for multiple frontends (production-ready)
-const allowedOrigins = [process.env.CLIENT_URL, process.env.ADMIN_URL];
-app.use(cors({
-  origin: (origin, callback) => {
-    if (!origin) return callback(null, true); // Postman / server requests
-    if (allowedOrigins.includes(origin)) return callback(null, true);
-    callback(new Error(`CORS policy: Origin ${origin} not allowed`));
-  },
-  credentials: true, // Required for cookies
-}));
+// Allow all CORS requests
+app.use(cors({ origin: true, credentials: true }));
 
 // Logging
 app.use(morgan(process.env.NODE_ENV === 'development' ? 'dev' : 'combined'));
@@ -41,7 +33,7 @@ app.use(morgan(process.env.NODE_ENV === 'development' ? 'dev' : 'combined'));
 // Body parser
 app.use(express.json({ limit: '10kb' }));
 
-// Cookie parser (needed for refresh tokens)
+// Cookie parser
 app.use(cookieParser());
 
 // ------------------- HEALTH CHECK -------------------
@@ -56,7 +48,7 @@ app.get('/health', (req, res) => {
 
 // ------------------- ROUTES -------------------
 app.use('/api/auth', authRoutes);
-app.use('/api/menu', menuRoutes);
+app.use('/api/menus', menuRoutes);
 app.use('/api/categories', categoryRoutes);
 contactModule(app);
 paymentsModule(app);
@@ -70,9 +62,5 @@ app.use((req, res, next) => {
 // ------------------- GLOBAL ERROR HANDLER -------------------
 app.use(errorHandler);
 
-// ------------------- ADDITIONAL SECURITY NOTE -------------------
-// Ensure cookies are sent securely in production
-// If using HTTPS in production, set secure: true for cookies
-// e.g., in auth.controller.js when setting refreshToken cookie
-
+// ------------------- EXPORT -------------------
 export default app;
