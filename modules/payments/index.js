@@ -1,6 +1,4 @@
-// backend/modules/payments/index.js
-import paymentsRoutes from "./payments.route.js";
+ // backend/modules/payments/index.js
+import paymentsRouter from './payments.route';
 
-export default (app) => {
-  app.use("/api/payments", paymentsRoutes);
-};
+export default paymentsRouter;

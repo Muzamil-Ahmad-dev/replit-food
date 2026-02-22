@@ -9,8 +9,8 @@ import authRoutes from './modules/auth/auth.route.js';
 import menuRoutes from './modules/menu/index.js';
 import categoryRoutes from './modules/categories/index.js';
 import contactModule from './modules/contact/index.js';
-import paymentsModule from "./modules/payments/index.js";
-import orderRoutes from './modules/orders/order.route.js';
+ import orderRoutes from './modules/orders/order.route.js';
+import paymentsRouter from './modules/payments/payments.route.js';
 
 import errorHandler from './middlewares/error.middleware.js';
 import ApiError from './utils/ApiError.js';
@@ -51,8 +51,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api/menus', menuRoutes);
 app.use('/api/categories', categoryRoutes);
 contactModule(app);
-paymentsModule(app);
-app.use('/api/orders', orderRoutes);
+app.use('/api/payments', paymentsRouter);  // ✅ attach router
+ app.use('/api/orders', orderRoutes);
 
 // ------------------- 404 HANDLER -------------------
 app.use((req, res, next) => {

@@ -1,35 +1,36 @@
- import express from 'express';
+ // backend/modules/orders/order.routes.js
+import express from 'express';
 import {
   createOrder,
   getOrders,
   getOrderById,
-  updateOrderStatus,
-  deleteOrder,
   getOrderByKey,
+  updateOrder,
+  deleteOrder,
 } from './order.controller.js';
 
 const router = express.Router();
 
-/* ================= USER ROUTES ================= */
+/* ======================================================
+   PUBLIC ORDER ROUTES (NO AUTH – PORTFOLIO DEMO)
+====================================================== */
 
-// USER → Place Order (public)
+// Create order (COD or CARD)
 router.post('/', createOrder);
 
-// USER → Track own order by orderKey (public)
-router.get('/track/:orderKey', getOrderByKey);
-
-/* ================= ADMIN ROUTES ================= */
-
-// ADMIN → Get all orders (use query param ?admin=true)
+// Get all orders (for demo/admin view)
 router.get('/', getOrders);
 
-// ADMIN → Get single order by ID
+// Track order using orderKey
+router.get('/track/:orderKey', getOrderByKey);
+
+// Get single order by Mongo ID
 router.get('/:id', getOrderById);
 
-// ADMIN → Update order (status/payment)
-router.put('/:id', updateOrderStatus);
+// Update order (status / paymentStatus)
+router.put('/:id', updateOrder);
 
-// ADMIN → Delete order
+// Delete order
 router.delete('/:id', deleteOrder);
 
 export default router;
